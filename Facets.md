@@ -10,8 +10,8 @@ struct builder_facet<Config, my_capability> {
 ```
 And template facets are defined in a similar way, as shown here:
 ```c++
-template <typename Config>
-struct template_facet<Config, my_capability> {
+template <typename CompiletimeConfig, typename RuntimeConfig>
+struct template_facet<CompiletimeConfig, RuntimeConfig, my_capability> {
     //implementation
 };
 ```
