@@ -1,5 +1,5 @@
 * [Introduction](https://github.com/foundry27/veho/wiki)
-* Design Details
+* [Design Details](https://github.com/foundry27/veho/wiki/Design-Details)
     * [Optimization Engine](https://github.com/foundry27/veho/wiki/Optimization-Engine)
         * [Preprocessing](https://github.com/foundry27/veho/wiki/Optimization-Engine#preprocessing)
         * [Normalization](https://github.com/foundry27/veho/wiki/Optimization-Engine#normalization)
