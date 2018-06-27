@@ -4,6 +4,6 @@ This page is dedicated to aggregating various design documents on the structure 
 * Bus Templates
 * Configurations
 * Controllers
-* CAN Standard Types
+* CAN Types
 * [Facets](https://github.com/foundry27/veho/wiki/Facets)
 * [Optimization Engine](https://github.com/foundry27/veho/wiki/Optimization-Engine)
