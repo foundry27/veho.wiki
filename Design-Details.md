@@ -5,5 +5,5 @@ This page is dedicated to aggregating various design documents on the structure 
 * Configurations
 * Controllers
 * CAN Standard Types
-* Facets
+* [Facets](https://github.com/foundry27/veho/wiki/Facets)
 * [Optimization Engine](https://github.com/foundry27/veho/wiki/Optimization-Engine)
