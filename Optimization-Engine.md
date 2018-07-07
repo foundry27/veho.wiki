@@ -29,6 +29,21 @@ The preprocessing stage is designed to ensure that the collection of frame liste
 
 ## unify_identically_filtered_callbacks_pass
 
+```cpp
+in:
+    map<type, list<type...>> MatcherToCallbackTypesMap
+    tuple<type...> CallbackTuple
+out:
+    map<type, type> MatcherToUnifiedCallbackTypeMap
+    tuple<type...> UpdatedCallbackTuple
+logic:
+    for (type [matcher, callback_types] : MatcherToCallbackTypesMap) {
+        type unified_callback = unify_callbacks(callback_types);
+        push_back(MatcherToUnifiedCallbackTypeMap, list(matcher, unified_callbacks));
+        push_back(UpdatedCallbackTuple, unified_callback);
+    }
+```
+
 # Normalization
 The normalization stage takes the set of listeners and ensures that all listeners with overlapping frame selection semantics (i.e. exact frame id matchers within frame id range matchers, frame id range matchers with overlapping ranges, etc.) have their callbacks unified together.
 
