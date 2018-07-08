@@ -16,7 +16,7 @@ struct optimization_pass {
     updated_callbacks_type new_callbacks;
 };
 ```
-An optimization pass must be constructible in a constexpr context, since the listener optimization process takes place entirely at compiletime. In any given optimization pass, the type `pass_category` must be defined as one of the following tags, in the `veho::facet::receiver::optimization namespace`:
+An optimization pass must be constructible in a constexpr context, since the listener optimization process takes place entirely at compiletime. In any given optimization pass, the type `pass_category` must be defined as one of the following tags, in the `veho::facet::receiver::optimization` namespace:
 - `preprocessing_pass_tag`
 - `normalization_pass_tag`
 - `reduction_pass_tag`
@@ -30,7 +30,6 @@ The preprocessing stage is designed to ensure that the collection of frame liste
 ## unify_identically_filtered_callbacks_pass
 
 ```cpp
-name: unify_identically_filtered_callbacks_pass
 in:
     map<type, list<type...>> MatcherToCallbackTypeListMap
     tuple<type...> CallbackTuple
@@ -45,7 +44,7 @@ logic:
     }
 ```
 ```cpp
-name: get_callbacks_to_unify
+identifier: get_callbacks_to_unify
 in:
     list<type...> CallbackTypeList;
     tuple<type...> CallbackTuple
@@ -57,7 +56,7 @@ logic:
     }
 ```
 ```cpp
-name: callback_unifier
+identifier: callback_unifier
 in:
     tuple<type...> CallbacksToUnify;
 out:
