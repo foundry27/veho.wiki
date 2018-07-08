@@ -12,7 +12,7 @@ out_types:
     tuple<type...> UpdatedCallbackTuple;
 out_values:
     UpdatedCallbackTuple updated_callbacks;
-existing:
+external:
     map_insert<Map, Key, Value>;
     push_back<List, Type>;
     push_back(list, value);
@@ -41,7 +41,7 @@ out_types:
     tuple<type...> CallbacksToUnify;
 out_values:
     CallbacksToUnify callbacks_to_unify;
-existing:
+external:
     push_back<List, Type>;
     push_back(list, value);
 logic:
