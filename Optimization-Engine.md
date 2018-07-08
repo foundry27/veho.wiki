@@ -84,8 +84,6 @@ in_types:
     tuple<type...> CallbacksToUnify;
 in_values:
     CallbacksToUnify callbacks;
-out_values:
-    this;
 logic(auto data):
     for (auto callback : callbacks) {
         callback(data);
