@@ -30,17 +30,41 @@ The preprocessing stage is designed to ensure that the collection of frame liste
 ## unify_identically_filtered_callbacks_pass
 
 ```cpp
+name: unify_identically_filtered_callbacks_pass
 in:
-    map<type, list<type...>> MatcherToCallbackTypesMap
+    map<type, list<type...>> MatcherToCallbackTypeListMap
     tuple<type...> CallbackTuple
 out:
     map<type, type> MatcherToUnifiedCallbackTypeMap
     tuple<type...> UpdatedCallbackTuple
 logic:
-    for (type [matcher, callback_types] : MatcherToCallbackTypesMap) {
-        type unified_callback = unify_callbacks(callback_types);
+    for (type [matcher, callback_types] : MatcherToCallbackTypeListMap) {
+        type unified_callback = callback_unifier(get_callbacks_to_unify(callback_types, CallbackTuple));
         push_back(MatcherToUnifiedCallbackTypeMap, list(matcher, unified_callbacks));
         push_back(UpdatedCallbackTuple, unified_callback);
+    }
+```
+```cpp
+name: get_callbacks_to_unify
+in:
+    list<type...> CallbackTypeList;
+    tuple<type...> CallbackTuple
+out:
+    tuple<type...> CallbacksToUnify;
+logic:
+    for (type callback_type : CallbackTypeList) {
+        push_back(CallbacksToUnify, get(CallbackTuple, callback_type));
+    }
+```
+```cpp
+name: callback_unifier
+in:
+    tuple<type...> CallbacksToUnify;
+out:
+    this;
+logic(auto data):
+    for (auto callback : CallbacksToUnify) {
+        callback(data);
     }
 ```
 
