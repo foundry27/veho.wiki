@@ -29,7 +29,7 @@ The _preprocessing_ stage is designed to ensure that the collection of frame lis
 
 ## unify_identically_filtered_callbacks_pass
 
-```cpp
+```
 in_types:
     map<type, list<type...>> MatcherToCallbackListMap;
     tuple<type...> CallbackTuple;
@@ -57,7 +57,7 @@ logic:
         push_back(updated_callbacks, unified_callback);
     }
 ```
-```cpp
+```
 identifier: get_callbacks_to_unify
 in_types:
     list<type...> CallbackTypeList;
@@ -74,7 +74,7 @@ logic:
         push_back(callbacks_to_unify, get(callbacks, CallbackType));
     }
 ```
-```cpp
+```
 identifier: callback_unifier
 in_types:
     tuple<type...> CallbacksToUnify;
