@@ -42,7 +42,7 @@ out_values:
     UpdatedCallbackTuple updated_callbacks;
 given:
     map_insert<Map, Key, Value>;
-    push_back<List, Value>;
+    push_back<List, Type>;
     push_back(list, value);
 logic:
     for <type [Matcher, CallbackTypeList] : MatcherToCallbackListMap> {
@@ -69,6 +69,9 @@ out_types:
     tuple<type...> CallbacksToUnify;
 out_values:
     CallbacksToUnify callbacks_to_unify;
+given:
+    push_back<List, Type>;
+    push_back(list, value);
 logic:
     for <type CallbackType : CallbackTypeList> {
         push_back<CallbacksToUnify, CallbackType);
