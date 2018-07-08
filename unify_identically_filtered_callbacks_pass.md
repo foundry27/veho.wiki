@@ -20,13 +20,11 @@ logic:
     for <type [Matcher, CallbackTypeList] : MatcherToCallbackListMap> {
         type CallbacksToUnifyGetter = get_callbacks_to_unify<CallbackTypeList, CallbackTuple>;
         type UnifiedCallbackType = callback_unifier<Controller, CallbacksToUnifyGetter::CallbacksToUnify>;
-
         map_insert<MatcherToUnifiedCallbackMap, Matcher, UnifiedCallbackType>;
         push_back<UpdatedCallbackTuple, UnifiedCallbackType>;
 
         auto callbacks_to_unify = CallbacksToUnifyGetter(callbacks).callbacks_to_unify;
         auto unified_callback = UnifiedCallbackType(callbacks_to_unify);
-
         push_back(updated_callbacks, unified_callback);
     }
 ```
