@@ -30,39 +30,60 @@ The _preprocessing_ stage is designed to ensure that the collection of frame lis
 ## unify_identically_filtered_callbacks_pass
 
 ```cpp
-in:
-    map<type, list<type...>> MatcherToCallbackTypeListMap
-    tuple<type...> CallbackTuple
-out:
-    map<type, type> MatcherToUnifiedCallbackTypeMap
-    tuple<type...> UpdatedCallbackTuple
+in_types:
+    map<type, list<type...>> MatcherToCallbackListMap;
+    tuple<type...> CallbackTuple;
+in_values:
+    CallbackTuple callbacks;
+out_types:
+    map<type, type> MatcherToUnifiedCallbackMap;
+    tuple<type...> UpdatedCallbackTuple;
+out_values:
+    UpdatedCallbackTuple updated_callbacks;
+given:
+    map_insert<Map, Key, Value>;
+    push_back<List, Value>;
+    push_back(list, value);
 logic:
-    for (type [matcher, callback_types] : MatcherToCallbackTypeListMap) {
-        type unified_callback = callback_unifier(get_callbacks_to_unify(callback_types, CallbackTuple));
-        push_back(MatcherToUnifiedCallbackTypeMap, list(matcher, unified_callbacks));
-        push_back(UpdatedCallbackTuple, unified_callback);
+    for <type [Matcher, CallbackTypeList] : MatcherToCallbackListMap> {
+        type CallbacksToUnifyGetter = get_callbacks_to_unify<CallbackTypeList, CallbackTuple>;
+        auto callbacks_to_unify = CallbacksToUnifyGetter(callbacks).callbacks_to_unify;
+
+        type UnifiedCallbackType = callback_unifier<CallbacksToUnifyGetter::CallbacksToUnify>;
+        auto unified_callback = unified_callback_type(callbacks_to_unify);
+        
+        map_insert<MatcherToUnifiedCallbackMap, Matcher, UnifiedCallbackType>;
+        push_back<UpdatedCallbackTuple, UnifiedCallbackType>;
+        push_back(updated_callbacks, unified_callback);
     }
 ```
 ```cpp
 identifier: get_callbacks_to_unify
-in:
+in_types:
     list<type...> CallbackTypeList;
-    tuple<type...> CallbackTuple
-out:
+    tuple<type...> CallbackTuple;
+in_values:
+    CallbackTuple callbacks;
+out_types:
     tuple<type...> CallbacksToUnify;
+out_values:
+    CallbacksToUnify callbacks_to_unify;
 logic:
-    for (type callback_type : CallbackTypeList) {
-        push_back(CallbacksToUnify, get(CallbackTuple, callback_type));
+    for <type CallbackType : CallbackTypeList> {
+        push_back<CallbacksToUnify, CallbackType);
+        push_back(callbacks_to_unify, get(callbacks, CallbackType));
     }
 ```
 ```cpp
 identifier: callback_unifier
-in:
+in_types:
     tuple<type...> CallbacksToUnify;
-out:
+in_values:
+    CallbacksToUnify callbacks;
+out_values:
     this;
 logic(auto data):
-    for (auto callback : CallbacksToUnify) {
+    for (auto callback : callbacks) {
         callback(data);
     }
 ```
