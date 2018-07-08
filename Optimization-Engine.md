@@ -1,7 +1,7 @@
 # Overview
-One of the key components of veho is the CAN node specification optimization engine, a system for taking a set of CAN frame listeners and transforming them into a functionally equivalent set of listeners that is either a) reduced to meet the constraints of the target CAN controller, or b) expanded to make maximal use of the target CAN controller's resources. The engine is split up into several possible stages of optimization, namely preprocessing, normalization, reduction, and expansion.
+One of the key components of veho is the CAN node specification optimization engine, a system for taking a set of CAN frame listeners and transforming them into a functionally equivalent set of listeners that is either _a)_ reduced to meet the constraints of the target CAN controller, or _b)_ expanded to make maximal use of the target CAN controller's resources. The engine is split up into several possible stages of optimization, namely preprocessing, normalization, reduction, and expansion.
 
-Each optimization stage is composed of passes, which can be defined as classes with the following structure:
+Each optimization stage is composed of _passes_, which can be defined as classes with the following structure:
 ```c++
 template <typename Controller, typename TypeMap, typename Callbacks>
 struct optimization_pass {
@@ -25,7 +25,7 @@ An optimization pass must be constructible in a constexpr context, since the lis
 The pass tag used must correspond with the optimization stage the pass is designed to be ran in; for example, a pass in the normalization stage must have a member typedef equivalent to `using pass_category = normalization_pass_tag`. Lastly, each optimization pass must also produce three results: the type representation of the updated type map, the type representation of the updated callbacks, and the value representation of the updated callbacks.
 
 # Preprocessing
-The preprocessing stage is designed to ensure that the collection of frame listeners passed through the optimization process is a unique set, which is a necessary precondition for the other optimization stages.
+The _preprocessing_ stage is designed to ensure that the collection of frame listeners passed through the optimization process is a unique set, which is a necessary precondition for the other optimization stages.
 
 ## unify_identically_filtered_callbacks_pass
 
