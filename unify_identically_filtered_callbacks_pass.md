@@ -1,4 +1,5 @@
 # Design
+## Core Pass
 ```
 in_types:
     map<type, list<type...>> MatcherToCallbackListMap;
@@ -28,8 +29,8 @@ logic:
         push_back(updated_callbacks, unified_callback);
     }
 ```
+## get_callbacks_to_unify
 ```
-identifier: get_callbacks_to_unify
 in_types:
     list<type...> CallbackTypeList;
     tuple<type...> CallbackTuple;
@@ -48,8 +49,8 @@ logic:
         push_back(callbacks_to_unify, get(callbacks, CallbackType));
     }
 ```
+## callback_unifier
 ```
-identifier: callback_unifier
 in_types:
     tuple<type...> CallbacksToUnify;
 in_values:
