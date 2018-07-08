@@ -2,6 +2,7 @@
 ## Core Pass
 ```
 in_types:
+    type Controller;
     map<type, list<type...>> MatcherToCallbackListMap;
     tuple<type...> CallbackTuple;
 in_values:
@@ -18,7 +19,7 @@ existing:
 logic:
     for <type [Matcher, CallbackTypeList] : MatcherToCallbackListMap> {
         type CallbacksToUnifyGetter = get_callbacks_to_unify<CallbackTypeList, CallbackTuple>;
-        type UnifiedCallbackType = callback_unifier<CallbacksToUnifyGetter::CallbacksToUnify>;
+        type UnifiedCallbackType = callback_unifier<Controller, CallbacksToUnifyGetter::CallbacksToUnify>;
 
         map_insert<MatcherToUnifiedCallbackMap, Matcher, UnifiedCallbackType>;
         push_back<UpdatedCallbackTuple, UnifiedCallbackType>;
@@ -52,11 +53,12 @@ logic:
 ## callback_unifier
 ```
 in_types:
+    type Controller;
     tuple<type...> CallbacksToUnify;
 in_values:
     CallbacksToUnify callbacks;
-logic(auto data):
+logic(frame<Controller> frame):
     for (auto callback : callbacks) {
-        callback(data);
+        callback(frame);
     }
 ```
