@@ -71,9 +71,11 @@ out_types:
     tuple<type...> ZippedIDAndCallbackList;
 out_values:
     ZippedIDAndCallbackList callbacks_with_ids;
-undefined:
+undefined_types:
     push_back<Sequence, Type>;
     id_and_callback<ID, Callback>;
+undefined_values:
+    push_back(sequence, value);
 logic:
     for <type [ExactMatcher, Callback] : ExactMatcherToCallbackMap> {
         type zipped = id_and_callback<ExactMatcher, Callback>;
