@@ -15,7 +15,9 @@ out_values:
     UpdatedCallbackTuple updated_callbacks;
 undefined_types:
     is_range<Matcher>;
+    is_exact<Matcher>;
     filter<Container, Predicate>;
+    key_filter<Predicate><Entry>;
     transform<Container, Function>;
     value_transform<Function><Entry>;
     to_base_callback_if_optimized<Callback>;
@@ -26,7 +28,7 @@ undefined_values:
     to_base_callback_if_optimized(callback);
 logic:
     type MatcherToBaseCallbackMap = transform<MatcherToCallbackMap, value_transform<to_base_callback_if_optimized>>;
-    type ExactMatcherToBaseCallbackMap = filter<MatcherToBaseCallbackMap, is_key_exact>;
+    type ExactMatcherToBaseCallbackMap = filter<MatcherToBaseCallbackMap, key_filter<is_exact>>;
     type BaseCallbacks = transform<Callbacks, to_base_callback_if_optimized>;
 
     auto base_callbacks = transform(callbacks, to_base_callback_if_optimized);
