@@ -19,10 +19,10 @@ undefined_types:
     transform<Container, Function>;
     value_transform<Function><Entry>;
     to_base_callback_if_optimized<Callback>;
-    push_back<List, Type>;
+    push_back<Sequence, Type>;
     map_insert<Map, Key, Value>;
 undefined_values:
-    push_back(list, value);
+    push_back(sequence, value);
     to_base_callback_if_optimized(callback);
 logic:
     type MatcherToBaseCallbackMap = transform<MatcherToCallbackMap, value_transform<to_base_callback_if_optimized>>;
