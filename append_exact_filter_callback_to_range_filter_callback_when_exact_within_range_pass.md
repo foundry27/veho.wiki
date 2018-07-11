@@ -35,7 +35,7 @@ logic:
 
     for <type [Matcher, Callback] : MatcherToBaseCallbackMap> {
         if <is_range<Matcher>> {
-            type ExactMatchedEntriesWithinRange = filter<ExactMatcherToCallbackMap, is_key_id_within_range<Matcher>>
+            type ExactMatchedEntriesWithinRange = filter<ExactMatcherToCallbackMap, key_filter<is_id_within_range<Matcher>>>;
             type ExactMatchedCallbacksWithIDs = zip_exact_matcher_ids_with_callbacks<ExactMatchedEntriesWithinRange>;
             type UnifiedCallback = exacts_within_range_callback_unifier<Controller, Matcher, ExactMatchedCallbacksWithIDs>;
             map_insert<UpdatedMatcherToCallbackMap, Matcher, UnifiedCallback>;
@@ -52,7 +52,7 @@ logic:
     }
 ```
 
-## is_key_id_within_range
+## is_id_within_range
 ```
 kind: type lambda
 in_types:
