@@ -10,13 +10,12 @@ Given the typically resource-constrained nature of embedded platforms, it is gen
 
 # Requirements
 ### As a user configuring a node, I...
-* can listen for and receive a frame with a specific ID from the surrounding network
-* can listen for and receive any frame which has an ID within a specific range of IDs from the surrounding network
-* can retain a buffer of the last N frames received through a specific _frame matcher_
-* can respond in real-time to a frame if the target platform supports such events
-* can intermittently transmit a frame to the surrounding network
-* can support spontaneously transmitting a frame to the surrounding network
-* can respond to a remote frame with a specific ID requesting the transmission of a data frame
+* can specify an callback to be executed when a frame with a specific ID is received from the surrounding network
+* can specify an callback to be executed when a frame which has an ID within a specific range of IDs is received from the surrounding network
+* can access a buffer of the last N frames received through a specific _frame matcher_, if desired
+* can automatically intermittently transmit a frame to the surrounding network
+* can spontaneously transmit a frame to the surrounding network
+* can automatically respond to a remote frame with a specific ID requesting the transmission of a data frame
 
 ### As the system optimizing the reception of frames, I...
 * can take any two _frame callbacks_ with the same _frame matcher_ and combine them into a single callback executing both actions
