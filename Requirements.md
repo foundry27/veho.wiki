@@ -12,8 +12,16 @@ Given the typically resource-constrained nature of embedded platforms, it is gen
 ### As a user configuring a node, I...
 * can listen for and receive a frame with a specific ID from the surrounding network
 * can listen for and receive any frame which has an ID within a specific range of IDs from the surrounding network
-* can retain a buffer of the last N frames received through a specific predicate
+* can retain a buffer of the last N frames received through a specific _frame matcher_
 * can respond in real-time to a frame if the target platform supports such events
 * can intermittently transmit a frame to the surrounding network
 * can support spontaneously transmitting a frame to the surrounding network
 * can respond to a remote frame with a specific ID requesting the transmission of a data frame
+
+### As the system optimizing the reception of frames, I...
+* can take any two _frame callbacks_ with the same _frame matcher_ and combine them into a single callback executing both actions
+* can take two _frame callbacks_ with exact ID _frame matchers_ and combine them into a single callback with a range _frame matcher_ encapsulating the two, and internal logic to call the appropriate exact _frame matcher_ callback if a frame with the ID of the upper or lower bound of the range is received
+
+# Glossary
+* Frame Matcher: a requirement that a CAN frame must meet for it to be processed by a specific callback. This might be an exact match for its ID, whether its ID falls within a specific ID range, or another requirement.
+* Frame Callback: a block of code which is executed when a frame matching a specific _frame matcher_ is encountered
