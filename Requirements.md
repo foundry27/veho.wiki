@@ -20,8 +20,10 @@ Given the typically resource-constrained nature of embedded platforms, it is gen
 
 ### As the system optimizing the reception of frames, I...
 * can take any two _frame callbacks_ with the same _frame matcher_ and combine them into a single callback executing both actions
-* can take two _frame callbacks_ with exact ID _frame matchers_ and combine them into a single callback with a range _frame matcher_ encapsulating the two, and internal logic to call the appropriate exact _frame matcher_ callback if a frame with the ID of the upper or lower bound of the range is received
+* can take a _frame callback_ with an exact ID _frame matcher_ and a _frame callback_ with a range _frame matcher_, where the exact ID is within the range, to a) combine the range callback with the exact callback with internal logic to call the exact callback if a frame with the exact ID is received, and b) combine the exact callback with the range callback
+* can take two _frame callbacks_ with range _frame matchers_, where the two ranges overlap, and combine the callbacks with one another with conditional logic for one callback to call the other if a frame with an ID within the other's sub-range is received
+* can take two _frame callbacks_ with exact ID _frame matchers_ and reduce them into a single callback with a range _frame matcher_ encapsulating the two, and internal logic to call the appropriate exact _frame matcher_ callback if a frame with the ID of the upper or lower bound of the range is received
 
 # Glossary
-* Frame Matcher: a requirement that a CAN frame must meet for it to be processed by a specific callback. This might be an exact match for its ID, whether its ID falls within a specific ID range, or another requirement.
+* Frame Matcher: a predicate that a CAN frame must match for it to be processed by a specific callback. This might be an exact match for its ID, whether its ID falls within a specific ID range, or another requirement.
 * Frame Callback: a block of code which is executed when a frame matching a specific _frame matcher_ is encountered
