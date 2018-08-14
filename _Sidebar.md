@@ -1,4 +1,4 @@
-* [Introduction](https://github.com/foundry27/veho/wiki)
+* [Home](https://github.com/foundry27/veho/wiki)
 * [Requirements](https://github.com/foundry27/veho/wiki/Requirements)
 * Design Details
     * [Facets](https://github.com/foundry27/veho/wiki/Facets)
