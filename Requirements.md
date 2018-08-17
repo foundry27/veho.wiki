@@ -10,8 +10,9 @@ Given the typically resource-constrained nature of embedded platforms, it is gen
 
 # Requirements
 ### As a user creating a _node template_, I...
-* can specify an callback to be executed when a CAN frame with a specific message ID is received from the surrounding network
-* can specify an callback to be executed when a CAN frame which has a message ID within a specific range of valid IDs is received from the surrounding network
+* can specify a callback to be executed when a CAN frame with a specific message ID is received from the surrounding network
+* can specify a callback to be executed when a CAN frame which has a message ID which matches another specific message ID when certain bits of the original are masked is received from the surrounding network
+* can specify a callback to be executed when a CAN frame which has a message ID within a specific range of valid IDs is received from the surrounding network
 * can specify access to a buffer of the last N CAN frames received through a specific _frame matcher_
 * can specify the periodic transmission of a CAN frame to the surrounding network without developer intervention
 * can specify the spontaneous transmission of a CAN frame to the surrounding network
