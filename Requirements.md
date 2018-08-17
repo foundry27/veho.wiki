@@ -9,13 +9,13 @@ Given a set of expectations for the periodic and spontaneous inputs to and outpu
 Given the typically resource-constrained nature of embedded platforms, it is generally best to design software for those platforms to only make use of what's strictly necessary for the requirements of that software to be fulfilled. One of the core design goals of Veho, then, is to be zero-overhead as much as possible, allowing CPU time to be allocated to user code as much as possible. Another goal is to design the user requirement optimization areas of the project such that they are able to be formally verified, to ensure that safety and consistency guarantees for projects using Veho are met.
 
 # Requirements
-### As a user configuring a node, I...
+### As a user creating a _node template_, I...
 * can specify an callback to be executed when a CAN frame with a specific message ID is received from the surrounding network
 * can specify an callback to be executed when a CAN frame which has a message ID within a specific range of valid IDs is received from the surrounding network
-* can access a buffer of the last N CAN frames received through a specific _frame matcher_, if desired
-* can periodically transmit a CAN frame to the surrounding network without developer intervention
-* can spontaneously transmit a CAN frame to the surrounding network
-* can automatically respond to a CAN remote frame with a specific message ID, requesting the transmission of a data frame
+* can specify access to a buffer of the last N CAN frames received through a specific _frame matcher_
+* can specify the periodic transmission of a CAN frame to the surrounding network without developer intervention
+* can specify the spontaneous transmission of a CAN frame to the surrounding network
+* can specify an automatic response to a CAN remote frame with a specific message ID, requesting the transmission of a data frame
 * can create software extensions to Veho to take advantage of platform-specific capabilities which may not be exposed through the CAN standard, without making any changes to the core library
 * can be alerted to conflicting node configuration requirements that would put the system in an illegal or potentially undesirable state
 
@@ -30,5 +30,6 @@ Given the typically resource-constrained nature of embedded platforms, it is gen
 
 # Glossary
 * CAN Node: an individual processing entity connected to a Controller Area Network, capable of performing specific tasks in response to messages from other nodes, and transmitting information back into the network as necessary
-* Frame Matcher: a predicate that a CAN frame must match for it to be processed by a specific callback. This might be an exact match for its ID, whether its ID falls within a specific ID range, or another requirement.
+* Node Template: a construct which specifies the required behavior of a _CAN Node_ without actually generating the required code to do so; a blueprint for an implementation
+* Frame Matcher: a predicate that a CAN frame must match for it to be processed by a specific callback. This might be an exact match for its ID, whether its ID falls within a specific ID range, or another requirement
 * Frame Callback: a block of code which is executed when a frame matching a specific _frame matcher_ is encountered
